@@ -1,0 +1,35 @@
+To do liste
+Projet:"Poste"
+
+Base:
+    -Creation tables:
+        [OK].Poste_Vehicule (idVehicule, nomVehicule)
+        [OK].Poste_Livraison (idLivraison, idColis, idChauffeur, idVehicule, dateLivraison )
+        [OK].Poste_Colis (id, nom, poids)
+        [OK].Poste_Status (id, idColis, statusValeur)
+        [OK].Poste_Chauffeur (idChauffeur, nomChauffeur)
+        [OK].Poste_Gestion (id, idLivraison, montantColis, carburant, salaireChaffeur)
+        
+
+
+    -Insertion des donnees de teste:[OK]
+
+
+Pages:
+    -Views:
+        .home.php( menu:ajoutLivraison,listeChauffeur,listeVehicules,beneficeperiode,)
+        .Livraison.php(formulaire pour saisir les livraison)
+        .listeVehicules.php(Tableau listeVehicules disponibles ou pas )
+
+
+    -Model:
+        
+    -Controllers:
+
+
+
+
+    -integration
+
+
+    .Test:[OK]
