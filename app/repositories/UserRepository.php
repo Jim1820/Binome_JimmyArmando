@@ -9,31 +9,33 @@ class UserRepository {
     return (bool)$st->fetchColumn();
   }
 
-  public function create($nom, $prenom, $email, $hash, $telephone){
+  public function create($nom, $prenom, $email){
+    
     $st = $this->pdo->prepare("
-      INSERT INTO users(nom, prenom, email, password_hash, telephone)
-      VALUES(?,?,?,?,?)
+      INSERT INTO users(nom, prenom, email)
+      VALUES(?,?,?)
     ");
-    $st->execute([(string)$nom, (string)$prenom, (string)$email, (string)$hash, (string)$telephone]);
+    $st->execute([ (string) $nom, (string) $prenom, (string) $email ]);
     return $this->pdo->lastInsertId();
   }
-  public function log(string $prenom, string $email, string $password): string|bool
+
+  /// 
+  public function log(string $nom, string $prenom, string $email): string|bool
 {
     $st = $this->pdo->prepare(
-        "SELECT password_hash FROM users WHERE prenom = ? AND email = ? LIMIT 1"
+        "SELECT id,nom,prenom FROM users WHERE email=? LIMIT 1"
     );
 
-    $st->execute([$prenom, $email]);
+    $st->execute([(string) $email]);
     $user = $st->fetch(PDO::FETCH_ASSOC);
 
     if (!$user) {
-        return "Utilisateur introuvable";
+        $this->create($nom, $prenom, $email);
     }
 
-    if (!password_verify($password, $user['password_hash'])) {
-        return "Mot de passe incorrect";
-    }
-
+    // if (!password_verify($password, $user['password_hash'])) {
+    //     return "Mot de passe incorrect";
+    // }
     return true;
 }
 

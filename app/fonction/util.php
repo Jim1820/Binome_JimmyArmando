@@ -32,7 +32,7 @@ function redirectWithDelay(string $url, int $seconds): void
 function checkRedirect(string $url): void
 {
     if (!isset($_SESSION['user'])) {
-        Flight::redirect('/login');
+        Flight::redirect('/register');
         return;
     }
 
@@ -48,13 +48,9 @@ function logout(): void
         session_destroy();
     }
 
-    Flight::redirect('/login');
+    Flight::redirect('/register');
     exit;
 }
-
-
-
-
 
 
 ?>

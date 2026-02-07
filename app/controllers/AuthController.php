@@ -6,8 +6,8 @@ class AuthController
   {
     if ($t == 1) {
       Flight::render('auth/register', [
-        'values' => ['nom' => '', 'prenom' => '', 'email' => '', 'telephone' => ''],
-        'errors' => ['nom' => '', 'prenom' => '', 'email' => '', 'password' => '', 'confirm_password' => '', 'telephone' => ''],
+        'values' => ['nom' => '', 'prenom' => '', 'email' => ''],
+        'errors' => ['nom' => '', 'prenom' => '', 'email' => ''],
         'success' => false
       ]);
     } else {
@@ -32,9 +32,6 @@ class AuthController
         'nom' => $req->data->nom,
         'prenom' => $req->data->prenom,
         'email' => $req->data->email,
-        'password' => $req->data->password,
-        'confirm_password' => $req->data->confirm_password,
-        'telephone' => $req->data->telephone,
       ];
 
       $res = Validator::validateRegister($type, $input, $repo);
@@ -42,7 +39,7 @@ class AuthController
       Flight::json([
         'ok' => $res['ok'],
         'errors' => $res['errors'],
-        'values' => $res['values'],
+        'values' => $res['values']
       ]);
     } catch (Throwable $e) {
       http_response_code(500);
@@ -66,19 +63,16 @@ class AuthController
       'nom' => $req->data->nom,
       'prenom' => $req->data->prenom,
       'email' => $req->data->email,
-      'password' => $req->data->password,
-      'confirm_password' => $req->data->confirm_password,
-      'telephone' => $req->data->telephone,
     ];
 
     $res = Validator::validateRegister($type, $input, $repo);
 
     if ($res['ok']) {
       if ($type === 1) {
-        $svc->register($res['values'], (string) $input['password']);
+        $svc->check_log($res['values']);
         // Stockage session AVANT render
         $_SESSION['user'] = [
-          'prenom' => $res['user'],
+          'prenom' => $res['values']['prenom'],
           'email' => $res['email'] ?? null
         ];
 
@@ -86,28 +80,23 @@ class AuthController
         session_regenerate_id(true);
 
         // Render de la page register avec message succès
-        Flight::render('pages/register', [
+        Flight::render('auth/register', [
           'values' => [
             'nom' => '',
             'prenom' => '',
             'email' => '',
-            'telephone' => ''
           ],
           'errors' => [
             'nom' => '',
             'prenom' => '',
             'email' => '',
-            'password' => '',
-            'confirm_password' => '',
-            'telephone' => ''
           ],
           'success' => true
         ]);
 
         return;
-      } 
-      else if ($type === 2) {
-        $svc->check_log($res['values'], (string) $input['password']);
+      } else if ($type === 2) {
+        $svc->check_log($res['values']);
         $_SESSION['user'] = [
           'prenom' => $res['user'],
           'email' => $res['email'] ?? null

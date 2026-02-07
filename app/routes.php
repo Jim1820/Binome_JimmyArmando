@@ -7,6 +7,10 @@ require_once __DIR__ . '/controllers/HomeController.php';
 require_once __DIR__ . '/controllers/MessageController.php';
 require_once __DIR__ . '/fonction/util.php';
 
+Flight::route('GET /', function(){
+    checkRedirect('home');
+});
+
 Flight::route('GET /register', function(){
     AuthController::showRegister(1);});
 Flight::route('GET /login', function(){
@@ -15,7 +19,7 @@ Flight::route('GET /home', function () {
     checkRedirect('home');
 });
 Flight::route('GET /message', function(){
-    checkRedirect('message');
+    MessageController::showMessage();
 });
 Flight::route('POST /register', function(){
     AuthController::postRegister(1);});
